@@ -32,6 +32,66 @@
       "downloadURL": "https://jason093010.github.io/VoiceNav-Cloud/jialan_soft_v1.navvoice"
     },
     {
+      "id": "jok_chuan_extreme_v1",
+      "name": "JOK真喘・微沙啞貼耳極致版",
+      "author": "VoiceNav Studio",
+      "version": "1.0.0",
+      "description": "使用 Fish Audio「JOK真喘」聲線演繹的極致後座導航語音包，微沙啞貼耳耳語感極強。",
+      "styleTags": [
+        "JOK真喘",
+        "微沙啞低語",
+        "貼耳ASMR",
+        "18禁"
+      ],
+      "sizeKB": 9108,
+      "downloadURL": "https://jason093010.github.io/VoiceNav-Cloud/jok_chuan_extreme_v1.navvoice"
+    },
+    {
+      "id": "meihuo_nvsheng_extreme_v1",
+      "name": "魅惑女聲・沙啞磁性極致版",
+      "author": "VoiceNav Studio",
+      "version": "1.0.0",
+      "description": "使用 Fish Audio「魅惑女聲」聲線演繹的極致後座導航語音包，微沙啞磁性柔和嗓音。",
+      "styleTags": [
+        "魅惑女聲",
+        "沙啞磁性",
+        "極致後座",
+        "18禁"
+      ],
+      "sizeKB": 8855,
+      "downloadURL": "https://jason093010.github.io/VoiceNav-Cloud/meihuo_nvsheng_extreme_v1.navvoice"
+    },
+    {
+      "id": "meihuo_whisper_extreme_v1",
+      "name": "魅惑耳語女聲・極致後座版",
+      "author": "VoiceNav Studio",
+      "version": "1.0.0",
+      "description": "使用 Fish Audio「魅惑耳語女聲」聲線演繹的極致後座導航語音包，貼耳低語與氣音挑逗感極強。",
+      "styleTags": [
+        "魅惑耳語",
+        "貼耳氣音",
+        "極致後座",
+        "18禁"
+      ],
+      "sizeKB": 9332,
+      "downloadURL": "https://jason093010.github.io/VoiceNav-Cloud/meihuo_whisper_extreme_v1.navvoice"
+    },
+    {
+      "id": "meihuo_zhiyin_extreme_v1",
+      "name": "魅惑之音・極致後座版",
+      "author": "VoiceNav Studio",
+      "version": "1.0.0",
+      "description": "使用 Fish Audio「魅惑之音」聲線演繹的極致後座導航語音包，柔和磁性氣聲與柔媚語調。",
+      "styleTags": [
+        "魅惑之音",
+        "磁性氣聲",
+        "極致後座",
+        "18禁"
+      ],
+      "sizeKB": 9818,
+      "downloadURL": "https://jason093010.github.io/VoiceNav-Cloud/meihuo_zhiyin_extreme_v1.navvoice"
+    },
+    {
       "id": "moli_flirty_nsfw_extreme_v1",
       "name": "茉莉・極致發情後座・最騷版",
       "author": "VoiceNav Studio",
