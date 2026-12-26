@@ -33,17 +33,17 @@
     },
     {
       "id": "moli_flirty_v1",
-      "name": "茉莉・嬌媚甜御版",
+      "name": "茉莉・極致撩人甜御版",
       "author": "VoiceNav Studio",
-      "version": "1.0.0",
-      "description": "貼在你耳邊低語撒嬌的後座嬌媚女友，滿滿撩人語氣與台灣白牌機車專屬提醒。",
+      "version": "2.0.0",
+      "description": "v2.0 進階超撩人版！貼在你耳邊低語、滿滿醋意與親密獎勵暗示的後座嬌媚女友。",
       "styleTags": [
-        "嬌媚",
-        "撒嬌",
-        "甜御",
-        "機車專屬"
+        "御女茉莉",
+        "極致撩人",
+        "甜辣撒嬌",
+        "v2進階版"
       ],
-      "sizeKB": 5660,
+      "sizeKB": 6913,
       "downloadURL": "https://jason093010.github.io/VoiceNav-Cloud/moli_flirty_v1.navvoice"
     }
   ]
