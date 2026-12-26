@@ -31,6 +31,21 @@
       "downloadURL": "https://jason093010.github.io/VoiceNav-Cloud/ice_queen_v1.navvoice"
     },
     {
+      "id": "jialan_soft_v1",
+      "name": "嘉嵐3.0・軟糯貼耳女友版",
+      "author": "VoiceNav Studio",
+      "version": "1.0.0",
+      "description": "超人氣嘉嵐 3.0 溫柔軟糯自然對話聲線，像貼心女友在後座輕聲細語陪你騎車。",
+      "styleTags": [
+        "嘉嵐3.0",
+        "軟糯",
+        "溫柔撒嬌",
+        "機車專屬"
+      ],
+      "sizeKB": 2405,
+      "downloadURL": "https://jason093010.github.io/VoiceNav-Cloud/jialan_soft_v1.navvoice"
+    },
+    {
       "id": "moli_flirty_v1",
       "name": "茉莉・嬌媚甜御版",
       "author": "VoiceNav Studio",
