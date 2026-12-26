@@ -77,6 +77,36 @@
       ],
       "sizeKB": 6913,
       "downloadURL": "https://jason093010.github.io/VoiceNav-Cloud/moli_flirty_v1.navvoice"
+    },
+    {
+      "id": "saoqi_yujie_extreme_v1",
+      "name": "騷氣御姐音・極致後座版",
+      "author": "VoiceNav Studio",
+      "version": "1.0.0",
+      "description": "使用 Fish Audio「騷氣御姐音」聲線演繹的極致後座導航語音包，性感慵懶的成熟御姐貼耳陪伴。",
+      "styleTags": [
+        "騷氣御姐",
+        "慵懶性感",
+        "極致後座",
+        "18禁"
+      ],
+      "sizeKB": 8730,
+      "downloadURL": "https://jason093010.github.io/VoiceNav-Cloud/saoqi_yujie_extreme_v1.navvoice"
+    },
+    {
+      "id": "yujie_bazi_extreme_v1",
+      "name": "御姐音（魅惑霸氣）・極致後座版",
+      "author": "VoiceNav Studio",
+      "version": "1.0.0",
+      "description": "使用 Fish Audio「御姐音（魅惑霸氣）」聲線演繹的極致後座導航語音包，成熟掌控感與貼耳氣音兼具。",
+      "styleTags": [
+        "御姐音",
+        "魅惑霸氣",
+        "極致後座",
+        "18禁"
+      ],
+      "sizeKB": 8892,
+      "downloadURL": "https://jason093010.github.io/VoiceNav-Cloud/yujie_bazi_extreme_v1.navvoice"
     }
   ]
 }
