@@ -2,6 +2,21 @@
   "version": "2026-12-26",
   "packs": [
     {
+      "id": "ad_xuejie_v1",
+      "name": "AD學姐・撩人甜御版",
+      "author": "VoiceNav Studio",
+      "version": "1.0.0",
+      "description": "超人氣 AD 學姐聲線，帶點慵懶誘惑與溫柔寵溺的御姐貼耳導航。",
+      "styleTags": [
+        "AD學姐",
+        "甜御",
+        "撩人",
+        "機車專屬"
+      ],
+      "sizeKB": 2605,
+      "downloadURL": "https://jason093010.github.io/VoiceNav-Cloud/ad_xuejie_v1.navvoice"
+    },
+    {
       "id": "ice_queen_v1",
       "name": "高冷御姐・薇薇安",
       "author": "VoiceNav Studio",
