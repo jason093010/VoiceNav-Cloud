@@ -1,0 +1,34 @@
+{
+  "version": "2026-12-26",
+  "packs": [
+    {
+      "id": "ice_queen_v1",
+      "name": "高冷御姐・薇薇安",
+      "author": "VoiceNav Studio",
+      "version": "1.0.0",
+      "description": "表面高冷毒舌、實則處處盯著你安全的反差萌御姐導航。",
+      "styleTags": [
+        "御姐",
+        "高冷",
+        "毒舌反差"
+      ],
+      "sizeKB": 2280,
+      "downloadURL": "https://jason093010.github.io/VoiceNav-Cloud/ice_queen_v1.navvoice"
+    },
+    {
+      "id": "moli_flirty_v1",
+      "name": "茉莉・嬌媚甜御版",
+      "author": "VoiceNav Studio",
+      "version": "1.0.0",
+      "description": "貼在你耳邊低語撒嬌的後座嬌媚女友，滿滿撩人語氣與台灣白牌機車專屬提醒。",
+      "styleTags": [
+        "嬌媚",
+        "撒嬌",
+        "甜御",
+        "機車專屬"
+      ],
+      "sizeKB": 5660,
+      "downloadURL": "https://jason093010.github.io/VoiceNav-Cloud/moli_flirty_v1.navvoice"
+    }
+  ]
+}

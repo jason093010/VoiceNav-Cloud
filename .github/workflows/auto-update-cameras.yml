@@ -1,0 +1,31 @@
+name: Weekly Auto-Update Taiwan Speed Cameras
+
+on:
+  schedule:
+    - cron: "0 20 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-cameras:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install httpx jsonschema
+      - run: python scripts/fetch_tw_cameras.py --output tw_cameras.json
+      - name: Commit updated cameras
+        run: |
+          if git diff --quiet tw_cameras.json; then
+            echo "No changes."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add tw_cameras.json
+            git commit -m "chore: weekly auto-update Taiwan speed cameras"
+            git push
+          fi

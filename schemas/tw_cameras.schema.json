@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://voicenav.local/schemas/tw_cameras.schema.json",
+  "title": "Taiwan Speed Camera Database",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "source", "cameras"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cameras": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "lat", "lng", "type", "roadClass", "bidirectional", "road", "district"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "lat": { "type": "number", "minimum": 21.5, "maximum": 26.5 },
+          "lng": { "type": "number", "minimum": 118.0, "maximum": 123.0 },
+          "type": {
+            "type": "string",
+            "enum": ["fixed_speed", "interval_speed", "tech_enforcement"]
+          },
+          "roadClass": {
+            "type": "string",
+            "enum": ["surface", "expressway", "freeway"]
+          },
+          "speedLimit": {
+            "type": ["integer", "null"],
+            "minimum": 20,
+            "maximum": 130
+          },
+          "bearing": {
+            "type": ["number", "null"],
+            "minimum": 0,
+            "maximum": 360
+          },
+          "bidirectional": { "type": "boolean" },
+          "road": { "type": "string" },
+          "district": { "type": "string" },
+          "endLat": { "type": ["number", "null"], "minimum": 21.5, "maximum": 26.5 },
+          "endLng": { "type": ["number", "null"], "minimum": 118.0, "maximum": 123.0 },
+          "segmentMeters": { "type": ["integer", "null"], "minimum": 100 }
+        }
+      }
+    }
+  }
+}
