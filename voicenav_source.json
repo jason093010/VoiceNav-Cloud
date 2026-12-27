@@ -14,30 +14,30 @@
       "bundleIdentifier": "com.personal.voicenav.app",
       "developerName": "VoiceNav Studio",
       "subtitle": "台灣白牌機車 3D 語音導航與警政署即時測速雷達",
-      "localizedDescription": "專為台灣白牌機車打造的 iOS 原生導航與測速電子狗：Valhalla 白牌平面路網＋6層禁行硬封鎖、3D 建築與 3D 路口待轉區示意、警政署即時測速＋區間測速均速條、多款雲端真人語音包與黑屏藍牙背景播報。",
+      "localizedDescription": "專為台灣白牌機車打造的 iOS 原生導航與測速電子狗：逐條路段檢查白牌禁行、3D 路口與待轉區示意、警政署即時測速＋區間測速均速條、多款雲端真人語音包與黑屏藍牙背景播報。",
       "iconURL": "https://jason093010.github.io/VoiceNav-Cloud/app_icon.png",
       "tintColor": "#10B981",
       "category": "navigation",
-      "version": "2.0.37",
-      "versionDate": "2026-12-27T18:01:03Z",
-      "versionDescription": "v2.0.37：真正全螢幕無邊界導航（隱藏系統狀態列與底部橫條、上下資訊欄左右滿版切齊螢幕頂底、目前時間整合進頂欄）＋修正 3D 車標視野定位（維持 74°–77° 超斜遠距同時完整露出機車）＋移除多餘目前路名／停等膠囊與右側進度條",
+      "version": "2.0.38",
+      "versionDate": "2026-12-27T20:17:03Z",
+      "versionDescription": "v2.0.38：視野大幅拉遠、車標下移、上下左右全部貼齊螢幕邊緣；每條路線逐段核對白牌禁行（不再誤走快速道路）；區間測速改用真實起訖點計算平均速率；兩段式左轉與車道提示改依實際車道數；路口 3D 圖提前備妥；導航更省電、定位更穩；移除 22 個不實測速點；路線不再閃爍",
       "downloadURL": "https://github.com/jason093010/VoiceNav-Cloud/releases/download/latest/VoiceNav.ipa",
-      "size": 9965181,
+      "size": 10068879,
       "minOSVersion": "16.0",
       "versions": [
         {
-          "version": "2.0.37",
-          "date": "2026-12-27T18:01:03Z",
-          "localizedDescription": "v2.0.37：真正全螢幕無邊界導航（隱藏系統狀態列與底部橫條、上下資訊欄左右滿版切齊螢幕頂底、目前時間整合進頂欄）＋修正 3D 車標視野定位（維持 74°–77° 超斜遠距同時完整露出機車）＋移除多餘目前路名／停等膠囊與右側進度條",
+          "version": "2.0.38",
+          "date": "2026-12-27T20:17:03Z",
+          "localizedDescription": "v2.0.38：視野大幅拉遠、車標下移、上下左右全部貼齊螢幕邊緣；每條路線逐段核對白牌禁行（不再誤走快速道路）；區間測速改用真實起訖點計算平均速率；兩段式左轉與車道提示改依實際車道數；路口 3D 圖提前備妥；導航更省電、定位更穩；移除 22 個不實測速點；路線不再閃爍",
           "downloadURL": "https://github.com/jason093010/VoiceNav-Cloud/releases/download/latest/VoiceNav.ipa",
-          "size": 9965181,
+          "size": 10068879,
           "minOSVersion": "16.0"
         }
       ],
       "appPermissions": {
         "entitlements": [],
         "privacy": {
-          "NSLocationAlwaysAndWhenInUseUsageDescription": "背景騎乘與鎖屏持續導航與測速提醒",
+          "NSLocationWhenInUseUsageDescription": "騎乘導航與測速提醒，鎖屏時也持續播報",
           "NSMicrophoneUsageDescription": "藍牙安全帽免持語音聲控",
           "NSSpeechRecognitionUsageDescription": "騎乘語音聲控指令"
         }

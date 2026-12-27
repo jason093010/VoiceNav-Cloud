@@ -1,0 +1,361 @@
+{
+  "source": "NPA 7320 + 公路局 7040 via © OpenStreetMap contributors (ODbL)",
+  "zones": {
+    "台9線68k+600m至56k+600m": [
+      {
+        "lat": 24.849005,
+        "lng": 121.794609,
+        "bearing": 220.6,
+        "endLat": 24.865506,
+        "endLng": 121.774832,
+        "segmentMeters": 12000
+      },
+      {
+        "lat": 24.865506,
+        "lng": 121.774832,
+        "bearing": 123.1,
+        "endLat": 24.849005,
+        "endLng": 121.794609,
+        "segmentMeters": 12000
+      }
+    ],
+    "台3線82.2公里至84.3公里": [
+      {
+        "lat": 24.703002,
+        "lng": 121.045444,
+        "bearing": 255.8,
+        "endLat": 24.691959,
+        "endLng": 121.031889,
+        "segmentMeters": 2100
+      },
+      {
+        "lat": 24.691959,
+        "lng": 121.031889,
+        "bearing": 5.8,
+        "endLat": 24.703002,
+        "endLng": 121.045444,
+        "segmentMeters": 2100
+      }
+    ],
+    "台13甲線8.3公里至9.5公里及9.8公里至11公里": [
+      {
+        "lat": 24.633212,
+        "lng": 120.857724,
+        "bearing": 230.8,
+        "endLat": 24.625242,
+        "endLng": 120.850593,
+        "segmentMeters": 1200
+      },
+      {
+        "lat": 24.625242,
+        "lng": 120.850593,
+        "bearing": 55.8,
+        "endLat": 24.633212,
+        "endLng": 120.857724,
+        "segmentMeters": 1200
+      },
+      {
+        "lat": 24.624623,
+        "lng": 120.847776,
+        "bearing": 247.6,
+        "endLat": 24.617491,
+        "endLng": 120.839683,
+        "segmentMeters": 1200
+      },
+      {
+        "lat": 24.617491,
+        "lng": 120.839683,
+        "bearing": 69.0,
+        "endLat": 24.624623,
+        "endLng": 120.847776,
+        "segmentMeters": 1200
+      }
+    ],
+    "台3線103.2公里至108公里及台3線114.3公里至123.6公里": [
+      {
+        "lat": 24.613689,
+        "lng": 120.953421,
+        "bearing": 70.4,
+        "endLat": 24.58296,
+        "endLng": 120.94273,
+        "segmentMeters": 4800
+      },
+      {
+        "lat": 24.58296,
+        "lng": 120.94273,
+        "bearing": 35.2,
+        "endLat": 24.613689,
+        "endLng": 120.953421,
+        "segmentMeters": 4800
+      },
+      {
+        "lat": 24.535641,
+        "lng": 120.918356,
+        "bearing": 175.1,
+        "endLat": 24.469382,
+        "endLng": 120.886796,
+        "segmentMeters": 9300
+      },
+      {
+        "lat": 24.469382,
+        "lng": 120.886796,
+        "bearing": 344.0,
+        "endLat": 24.535641,
+        "endLng": 120.918356,
+        "segmentMeters": 9300
+      }
+    ],
+    "臺21線53.8K至51.1K(北向)/臺21線51.1K至53.9K(南向)": [
+      {
+        "lat": 23.92164,
+        "lng": 120.922799,
+        "bearing": 358.4,
+        "endLat": 23.942328,
+        "endLng": 120.92977,
+        "segmentMeters": 2700
+      },
+      {
+        "lat": 23.942328,
+        "lng": 120.92977,
+        "bearing": 223.9,
+        "endLat": 23.92164,
+        "endLng": 120.922799,
+        "segmentMeters": 2700
+      }
+    ],
+    "台26線尖山段8.5-13.7K": [
+      {
+        "lat": 22.139708,
+        "lng": 120.702616,
+        "bearing": 144.6,
+        "endLat": 22.096944,
+        "endLng": 120.71715,
+        "segmentMeters": 5200
+      },
+      {
+        "lat": 22.096944,
+        "lng": 120.71715,
+        "bearing": 342.2,
+        "endLat": 22.139708,
+        "endLng": 120.702616,
+        "segmentMeters": 5200
+      }
+    ],
+    "臺11線24.1K-26.6K": [
+      {
+        "lat": 23.78025,
+        "lng": 121.560924,
+        "bearing": 192.7,
+        "endLat": 23.768557,
+        "endLng": 121.561135,
+        "segmentMeters": 2500
+      },
+      {
+        "lat": 23.768557,
+        "lng": 121.561135,
+        "bearing": 51.6,
+        "endLat": 23.78025,
+        "endLng": 121.560924,
+        "segmentMeters": 2500
+      }
+    ],
+    "自強隧道區間測速": [
+      {
+        "lat": 25.094419,
+        "lng": 121.548506,
+        "bearing": 176.4,
+        "endLat": 25.086994,
+        "endLng": 121.549016,
+        "segmentMeters": 827
+      },
+      {
+        "lat": 25.086978,
+        "lng": 121.549595,
+        "bearing": 355.2,
+        "endLat": 25.094426,
+        "endLng": 121.548898,
+        "segmentMeters": 831
+      }
+    ],
+    "辛亥隧道區間測速": [
+      {
+        "lat": 25.010071,
+        "lng": 121.557383,
+        "bearing": 317.8,
+        "endLat": 25.013323,
+        "endLng": 121.554132,
+        "segmentMeters": 488
+      },
+      {
+        "lat": 25.01314,
+        "lng": 121.553897,
+        "bearing": 137.9,
+        "endLat": 25.009891,
+        "endLng": 121.557141,
+        "segmentMeters": 487
+      }
+    ],
+    "台7乙線5.3K至8.1K（雙向）": [
+      {
+        "lat": 24.870754,
+        "lng": 121.375417,
+        "bearing": 234.5,
+        "endLat": 24.855047,
+        "endLng": 121.357237,
+        "segmentMeters": 2800
+      },
+      {
+        "lat": 24.855047,
+        "lng": 121.357237,
+        "bearing": 56.9,
+        "endLat": 24.870754,
+        "endLng": 121.375417,
+        "segmentMeters": 2800
+      }
+    ],
+    "省道台2線73.7K至79.6K（雙向）": [
+      {
+        "lat": 25.120947,
+        "lng": 121.823298,
+        "bearing": 272.2,
+        "endLat": 25.124171,
+        "endLng": 121.87425,
+        "segmentMeters": 5900
+      },
+      {
+        "lat": 25.124171,
+        "lng": 121.87425,
+        "bearing": 279.9,
+        "endLat": 25.120947,
+        "endLng": 121.823298,
+        "segmentMeters": 5900
+      }
+    ],
+    "省道台2線79.7K至84K（雙向）": [
+      {
+        "lat": 25.123647,
+        "lng": 121.875042,
+        "bearing": 125.9,
+        "endLat": 25.123902,
+        "endLng": 121.912895,
+        "segmentMeters": 4300
+      },
+      {
+        "lat": 25.123902,
+        "lng": 121.912895,
+        "bearing": 230.5,
+        "endLat": 25.123647,
+        "endLng": 121.875042,
+        "segmentMeters": 4300
+      }
+    ],
+    "台9線19K至23.1K（雙向）": [
+      {
+        "lat": 24.952841,
+        "lng": 121.597665,
+        "bearing": 59.3,
+        "endLat": 24.956793,
+        "endLng": 121.623685,
+        "segmentMeters": 4100
+      },
+      {
+        "lat": 24.956793,
+        "lng": 121.623685,
+        "bearing": 343.6,
+        "endLat": 24.952841,
+        "endLng": 121.597665,
+        "segmentMeters": 4100
+      }
+    ],
+    "台9線26.2K至32.2K（雙向）": [
+      {
+        "lat": 24.950968,
+        "lng": 121.647133,
+        "bearing": 135.3,
+        "endLat": 24.943689,
+        "endLng": 121.670897,
+        "segmentMeters": 6000
+      },
+      {
+        "lat": 24.943689,
+        "lng": 121.670897,
+        "bearing": 18.3,
+        "endLat": 24.950968,
+        "endLng": 121.647133,
+        "segmentMeters": 6000
+      }
+    ],
+    "台9線33.3K至37.2K（雙向）": [
+      {
+        "lat": 24.938775,
+        "lng": 121.6768,
+        "bearing": 143.2,
+        "endLat": 24.936311,
+        "endLng": 121.70291,
+        "segmentMeters": 3900
+      },
+      {
+        "lat": 24.936311,
+        "lng": 121.70291,
+        "bearing": 291.3,
+        "endLat": 24.938775,
+        "endLng": 121.6768,
+        "segmentMeters": 3900
+      }
+    ],
+    "省道台2線85.8K至87.5K（雙向）": [
+      {
+        "lat": 25.112865,
+        "lng": 121.912032,
+        "bearing": 154.2,
+        "endLat": 25.107598,
+        "endLng": 121.919574,
+        "segmentMeters": 1700
+      },
+      {
+        "lat": 25.107598,
+        "lng": 121.919574,
+        "bearing": 355.1,
+        "endLat": 25.112865,
+        "endLng": 121.912032,
+        "segmentMeters": 1700
+      }
+    ],
+    "省道台2線105.8K至113.2K（雙向）": [
+      {
+        "lat": 25.016218,
+        "lng": 121.988298,
+        "bearing": 186.2,
+        "endLat": 24.987009,
+        "endLng": 121.971731,
+        "segmentMeters": 7400
+      },
+      {
+        "lat": 24.987009,
+        "lng": 121.971731,
+        "bearing": 54.0,
+        "endLat": 25.016218,
+        "endLng": 121.988298,
+        "segmentMeters": 7400
+      }
+    ],
+    "台三線50.5k至51.7k": [
+      {
+        "lat": 24.85291,
+        "lng": 121.204227,
+        "bearing": 160.9,
+        "endLat": 24.844094,
+        "endLng": 121.21093,
+        "segmentMeters": 1200
+      },
+      {
+        "lat": 24.844094,
+        "lng": 121.21093,
+        "bearing": 324.8,
+        "endLat": 24.85291,
+        "endLng": 121.204227,
+        "segmentMeters": 1200
+      }
+    ]
+  }
+}

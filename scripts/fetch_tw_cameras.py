@@ -15,7 +15,9 @@ import hashlib
 import io
 import json
 import math
+import os
 import re
+import uuid
 from datetime import date
 from pathlib import Path
 from typing import Any, Literal
@@ -36,13 +38,23 @@ DEFAULT_DATA_GOV_DATASETS: list[dict[str, Any]] = [
 ]
 
 SCHEMA_PATH = Path(__file__).resolve().parents[1] / "schemas" / "tw_cameras.schema.json"
-SEED_PATH = Path(__file__).resolve().parent / "seed_tw_cameras.json"
+ZONES_PATH = Path(__file__).resolve().parent / "interval_zones.json"
 
+SURFACE_EXEMPT_PATTERN = re.compile(
+    r"(橋下|高架下|高架旁|高架平面|平面道路|平面車道|平面|側車道|高鐵高架|台74甲|台61乙)"
+)
 FREEWAY_PATTERN = re.compile(
     r"(國道|高速公路|(?<![建愛經興開中民萬復報救衛立定])國(?:10|[一二三四五六七八九十1-9])(?:號|線|甲|乙|K|k|北|南|東|西|\s|$))"
 )
 EXPRESSWAY_PATTERN = re.compile(
-    r"(快速公路|快速道路|台6[124568]|台7[2468]|台8[2468]|高架|環東大道|洲美快速|建國高架|市民高架|新生高架|水源快速|中彰快速|東西向快速)"
+    r"(快速公路|快速道路|台2己|台6[124568]|台7[2468]|台8[2468]|高架|環東大道|洲美快速|建國高架|市民高架|新生高架|水源快速|中彰快速|東西向快速|新北環快|信義快速|環河高架)"
+)
+_TAIWAN_PLACE_NAME_PATTERN = re.compile(
+    r"(?:台北|臺北|台中|臺中|台南|臺南|台東|臺東|新北|竹北|竹南|"
+    r"南港|南屯|南區|南投|南科|南寮|南崁|南勢角|北投|北屯|北區|北斗|北門|北港|"
+    r"東區|東勢|東港|東湖|東石|西屯|西區|西螺|西門|西嶼|西港|屏東|屏北|屏南|"
+    r"中正|中山|中和|中壢|中區|三重|內湖|汐止|板橋|淡水|林口|桃園|新竹|苗栗|"
+    r"彰化|嘉義|高雄|花蓮|宜蘭|基隆)"
 )
 
 
@@ -108,15 +120,34 @@ def parse_bearing(text: str | None) -> tuple[float | None, bool]:
     if not cleaned:
         return None, True
 
+    # Strip parenthetical destination annotations like "(往台北)" / "（往屏東）"
+    cleaned = re.sub(r"[（(][^）)]*[）)]", "", cleaned).strip()
+    if not cleaned:
+        return None, True
+
     if any(token in cleaned for token in ("雙向", "雙", "各方向", "全方位", "多向")):
         return None, True
 
-    # Explicit "A往B" / "A向B" patterns indicate travel toward B
-    from_to = re.search(r"[東南西北]往([東南西北]{1,2})", cleaned)
-    if from_to:
-        target = from_to.group(1)
+    # Strip Taiwan city/district place names BEFORE compass scanning so "台北往南港" isn't misread as "北往南"
+    sanitized = _TAIWAN_PLACE_NAME_PATTERN.sub("", cleaned)
+
+    # Compound two-way strings such as "東往西、西往東" or "南往北及北往南" -> bidirectional
+    from_to_pairs = re.findall(r"([東南西北]{1,2})[往向至到]([東南西北]{1,2})", sanitized)
+    if len(from_to_pairs) >= 2 and len({tgt for _, tgt in from_to_pairs}) >= 2:
+        return None, True
+
+    # Standard bidirectional descriptors without directional separator (e.g. "南北向", "東西向")
+    has_sep = any(s in sanitized for s in ("往", "至", "到", "由"))
+    has_between = re.search(r"[東南西北]向[東南西北]", sanitized) is not None
+    if not has_sep and not has_between:
+        if ("南" in sanitized and "北" in sanitized) or ("東" in sanitized and "西" in sanitized):
+            return None, True
+
+    # Explicit "A往B" / "A向B" / "A至B" / "A到B" patterns indicate travel toward B
+    if len(from_to_pairs) == 1:
+        target = from_to_pairs[0][1]
     else:
-        target = cleaned
+        target = sanitized
 
     direction_map: list[tuple[str, float]] = [
         ("東北", 45.0),
@@ -137,22 +168,33 @@ def parse_bearing(text: str | None) -> tuple[float | None, bool]:
 
 def classify_road_class(road: str, district: str = "") -> RoadClass:
     """Classify road into freeway / expressway / surface for white-plate scooter filtering."""
-    combined = f"{district} {road}"
-    if FREEWAY_PATTERN.search(combined):
+    combined = f"{district} {road}".replace("臺", "台")
+    normalized = re.sub(r"([台國])\s+(\d)", r"\1\2", combined)
+    if SURFACE_EXEMPT_PATTERN.search(normalized):
+        return "surface"
+    if FREEWAY_PATTERN.search(normalized):
         return "freeway"
-    if EXPRESSWAY_PATTERN.search(combined):
+    if EXPRESSWAY_PATTERN.search(normalized):
         return "expressway"
     return "surface"
 
 
 def parse_speed_limit(raw: Any) -> int | None:
     """Extract numeric speed limit in [20, 130] km/h or return None."""
-    if raw is None:
+    if raw is None or isinstance(raw, bool):
         return None
     if isinstance(raw, (int, float)):
+        if not math.isfinite(raw):
+            return None
         val = int(raw)
         return val if 20 <= val <= 130 else None
-    match = re.search(r"(\d{2,3})", str(raw))
+    text = str(raw)
+    moto_match = re.search(r"機車\D{0,4}(\d{2,3})", text)
+    if moto_match:
+        val = int(moto_match.group(1))
+        if 20 <= val <= 130:
+            return val
+    match = re.search(r"(\d{2,3})", text)
     if not match:
         return None
     val = int(match.group(1))
@@ -168,6 +210,26 @@ def _first_present(row: dict[str, Any], keys: tuple[str, ...]) -> Any:
         if key in row and row[key] not in (None, ""):
             return row[key]
     return None
+
+
+def _to_float(raw: Any) -> float | None:
+    if raw is None or raw == "" or isinstance(raw, bool):
+        return None
+    try:
+        val = float(str(raw).strip())
+        return val if math.isfinite(val) else None
+    except ValueError:
+        return None
+
+
+def _decode_bytes(raw: bytes) -> str:
+    """Decode Taiwan open-data payloads strictly: UTF-8 (with BOM) first, then Big5/cp950 fallback."""
+    for enc in ("utf-8-sig", "cp950"):
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8-sig", errors="replace")
 
 
 def _extract_lat_lng(row: dict[str, Any]) -> tuple[float, float] | None:
@@ -192,13 +254,18 @@ def _extract_lat_lng(row: dict[str, Any]) -> tuple[float, float] | None:
     return lat, lng
 
 
+def is_interval_row(row: dict[str, Any]) -> bool:
+    """The police write 區間測速 in the direction column far more often than in the address."""
+    return any("區間" in str(value) for value in row.values() if isinstance(value, str))
+
+
 def _infer_camera_type(row: dict[str, Any], default_type: str) -> str:
+    if is_interval_row(row):
+        return "interval_speed"
     text = " ".join(
         str(_first_present(row, (k,)) or "")
-        for k in ("執法項目", "取締項目", "類型", "type", "設置地址", "Address", "地點")
+        for k in ("執法項目", "取締項目", "類型", "type", "設置地址", "Address", "設置地點", "地點", "路段", "road")
     )
-    if "區間" in text:
-        return "interval_speed"
     if any(k in text for k in ("科技執法", "闖紅燈", "兩段式", "未依規定", "違規停車", "跨越雙白線")):
         return "tech_enforcement"
     return default_type
@@ -228,8 +295,14 @@ def normalize_rows(
             road = district
 
         direction_raw = _first_present(row, ("拍攝方向", "direct", "方向", "行向", "bearing"))
-        if isinstance(direction_raw, (int, float)) and 0 <= float(direction_raw) <= 360:
-            bearing, bidirectional = float(direction_raw), bool(row.get("bidirectional", False))
+        numeric_bearing = _to_float(direction_raw)
+        if numeric_bearing is not None and 0.0 <= numeric_bearing <= 360.0:
+            raw_bidir = row.get("bidirectional", False)
+            if isinstance(raw_bidir, str):
+                bidir_flag = raw_bidir.strip().lower() in ("1", "true", "yes")
+            else:
+                bidir_flag = bool(raw_bidir)
+            bearing, bidirectional = numeric_bearing, bidir_flag
         else:
             bearing, bidirectional = parse_bearing(str(direction_raw or ""))
 
@@ -246,7 +319,9 @@ def normalize_rows(
 
         raw_id = str(row.get("id") or "").strip()
         if not raw_id:
-            digest = hashlib.sha1(f"{lat:.5f},{lng:.5f},{cam_type},{road}".encode("utf-8")).hexdigest()[:10]
+            # The direction is part of the identity: one pole often carries a camera for each side
+            seed = f"{lat:.5f},{lng:.5f},{cam_type},{road},{bearing}"
+            digest = hashlib.sha1(seed.encode("utf-8")).hexdigest()[:10]
             raw_id = f"tw-{digest}"
 
         cam: dict[str, Any] = {
@@ -261,6 +336,15 @@ def normalize_rows(
             "road": road,
             "district": district,
         }
+        # Preserve optional interval speed zone exit coordinates & segment length when present
+        end_lat = _to_float(row.get("endLat"))
+        end_lng = _to_float(row.get("endLng"))
+        if end_lat is not None and end_lng is not None and 21.5 <= end_lat <= 26.5 and 118.0 <= end_lng <= 123.0:
+            cam["endLat"] = round(end_lat, 6)
+            cam["endLng"] = round(end_lng, 6)
+        seg_val = _to_float(row.get("segmentMeters"))
+        if seg_val is not None and seg_val >= 100.0:
+            cam["segmentMeters"] = int(round(seg_val))
         cameras.append(cam)
 
     return cameras, {"total": len(rows), "valid": len(cameras), "skipped": skipped}
@@ -281,14 +365,51 @@ def _detail_score(cam: dict[str, Any]) -> int:
         score += 4
     if cam.get("bearing") is not None and not cam.get("bidirectional", True):
         score += 3
+    if cam.get("endLat") is not None and cam.get("endLng") is not None:
+        score += 3
+    if cam.get("segmentMeters") is not None:
+        score += 1
     if cam.get("type") != "fixed_speed":
         score += 1
     score += min(len(cam.get("road", "")), 20) // 5
     return score
 
 
+def _merge_camera_metadata(primary: dict[str, Any], secondary: dict[str, Any]) -> dict[str, Any]:
+    merged = dict(primary)
+    for key in ("speedLimit", "endLat", "endLng", "segmentMeters"):
+        if merged.get(key) is None and secondary.get(key) is not None:
+            merged[key] = secondary[key]
+    if merged.get("bearing") is None and secondary.get("bearing") is not None and not secondary.get("bidirectional", True):
+        merged["bearing"] = secondary["bearing"]
+        merged["bidirectional"] = False
+    return merged
+
+
+def apply_interval_zones(cameras: list[dict[str, Any]], zones: dict[str, list[dict[str, Any]]]) -> list[dict[str, Any]]:
+    """Replace the single police point of an average-speed zone with one directed entrance per riding direction."""
+    result: list[dict[str, Any]] = []
+    for cam in cameras:
+        gates = zones.get(cam["road"], []) if cam["type"] == "interval_speed" else []
+        if not gates:
+            result.append(cam)
+        for index, gate in enumerate(gates, start=1):
+            result.append({**cam, "id": f"{cam['id']}-{index}", "bidirectional": False, **gate})
+    return result
+
+
+def _watch_different_directions(a: dict[str, Any], b: dict[str, Any]) -> bool:
+    if a.get("bearing") is None or b.get("bearing") is None or a.get("bidirectional") or b.get("bidirectional"):
+        return False
+    diff = abs(a["bearing"] - b["bearing"]) % 360
+    return min(diff, 360 - diff) > 60
+
+
 def deduplicate_cameras(cameras: list[dict[str, Any]], threshold_meters: float = 35.0) -> list[dict[str, Any]]:
-    """Merge duplicate camera entries within threshold_meters, keeping richer metadata."""
+    """Merge duplicate camera entries within threshold_meters, keeping richer metadata.
+
+    Two cameras on one pole that watch opposite directions are not duplicates.
+    """
     kept: list[dict[str, Any]] = []
     # Simple spatial bucket (~0.001 deg ~ 110m) keeps deduplication O(N)
     buckets: dict[tuple[int, int], list[int]] = {}
@@ -301,9 +422,11 @@ def deduplicate_cameras(cameras: list[dict[str, Any]], threshold_meters: float =
             for dy in (-1, 0, 1):
                 for idx in buckets.get((bx + dx, by + dy), []):
                     existing = kept[idx]
-                    if existing["type"] == cam["type"] and _haversine_meters(
-                        existing["lat"], existing["lng"], cam["lat"], cam["lng"]
-                    ) <= threshold_meters:
+                    if (
+                        existing["type"] == cam["type"]
+                        and not _watch_different_directions(existing, cam)
+                        and _haversine_meters(existing["lat"], existing["lng"], cam["lat"], cam["lng"]) <= threshold_meters
+                    ):
                         merged_idx = idx
                         break
                 if merged_idx is not None:
@@ -316,8 +439,11 @@ def deduplicate_cameras(cameras: list[dict[str, Any]], threshold_meters: float =
             kept.append(cam)
             buckets.setdefault((bx, by), []).append(new_idx)
         else:
-            if _detail_score(cam) > _detail_score(kept[merged_idx]):
-                kept[merged_idx] = cam
+            existing = kept[merged_idx]
+            if _detail_score(cam) > _detail_score(existing):
+                kept[merged_idx] = _merge_camera_metadata(cam, existing)
+            else:
+                kept[merged_idx] = _merge_camera_metadata(existing, cam)
 
     return kept
 
@@ -336,84 +462,125 @@ def validate_payload(payload: dict[str, Any], schema_path: Path = SCHEMA_PATH) -
 
 
 def _resolve_data_gov_urls(dataset_id: int, timeout: float = 20.0) -> list[str]:
+    import time
+
     meta_url = f"https://data.gov.tw/api/v2/rest/dataset/{dataset_id}"
     headers = {"User-Agent": "VoiceNav-Taiwan-DataPipeline/1.0"}
-    with httpx.Client(timeout=timeout, follow_redirects=True, headers=headers) as client:
-        resp = client.get(meta_url)
-        resp.raise_for_status()
-        data = resp.json()
-        dists = data.get("result", {}).get("distribution", [])
-        urls = [d["resourceDownloadUrl"] for d in dists if d.get("resourceDownloadUrl")]
-        return urls
+    last_err: Exception | None = None
+    for attempt in range(3):
+        try:
+            with httpx.Client(timeout=timeout, follow_redirects=True, headers=headers) as client:
+                resp = client.get(meta_url)
+                resp.raise_for_status()
+                data = resp.json()
+                result = data.get("result") if isinstance(data, dict) else None
+                dists = (result.get("distribution") if isinstance(result, dict) else None) or []
+
+                def _fmt_rank(d: dict[str, Any]) -> int:
+                    fmt = str(d.get("resourceFormat") or "").upper()
+                    u = str(d.get("resourceDownloadUrl") or "").lower()
+                    if fmt == "CSV" or u.endswith(".csv"):
+                        return 0
+                    if fmt == "JSON" or u.endswith(".json"):
+                        return 1
+                    return 2
+
+                ordered = sorted((d for d in dists if isinstance(d, dict) and d.get("resourceDownloadUrl")), key=_fmt_rank)
+                return [str(d["resourceDownloadUrl"]) for d in ordered]
+        except Exception as exc:
+            last_err = exc
+            if attempt < 2:
+                time.sleep(2.0 * (attempt + 1))
+                continue
+            raise
+    raise RuntimeError(f"Failed to resolve data.gov.tw dataset {dataset_id}: {last_err}")
 
 
 def _fetch_remote_rows(url: str, timeout: float = 25.0) -> list[dict[str, Any]]:
+    import time
+
     headers = {"User-Agent": "VoiceNav-Taiwan-DataPipeline/1.0"}
-    with httpx.Client(timeout=timeout, follow_redirects=True, headers=headers) as client:
-        resp = client.get(url)
-        resp.raise_for_status()
-        content_type = resp.headers.get("content-type", "").lower()
-        text = resp.content.decode("utf-8-sig", errors="replace")
+    last_err: Exception | None = None
+    for attempt in range(3):
+        try:
+            with httpx.Client(timeout=timeout, follow_redirects=True, headers=headers) as client:
+                resp = client.get(url)
+                resp.raise_for_status()
+                content_type = resp.headers.get("content-type", "").lower()
+                text = _decode_bytes(resp.content)
 
-        if "json" in content_type or text.lstrip().startswith(("{", "[")):
-            parsed = json.loads(text)
-            if isinstance(parsed, list):
-                return parsed
-            if isinstance(parsed, dict):
-                result = parsed.get("result")
-                if isinstance(result, dict) and isinstance(result.get("records"), list):
-                    return result["records"]
-                if isinstance(parsed.get("cameras"), list):
-                    return parsed["cameras"]
-            return []
+                if "json" in content_type or text.lstrip().startswith(("{", "[")):
+                    parsed = json.loads(text)
+                    if isinstance(parsed, list):
+                        return parsed
+                    if isinstance(parsed, dict):
+                        result = parsed.get("result")
+                        if isinstance(result, dict) and isinstance(result.get("records"), list):
+                            return result["records"]
+                        if isinstance(parsed.get("cameras"), list):
+                            return parsed["cameras"]
+                    return []
 
-        # NPA CSV sometimes includes a second Chinese description row right after the English header row
-        reader = csv.DictReader(io.StringIO(text))
-        return list(reader)
+                # NPA CSV sometimes includes a second Chinese description row right after the English header row
+                reader = csv.DictReader(io.StringIO(text))
+                return list(reader)
+        except Exception as exc:
+            last_err = exc
+            if attempt < 2:
+                time.sleep(2.0 * (attempt + 1))
+                continue
+            raise
+    raise RuntimeError(f"Failed to fetch remote camera rows from {url}: {last_err}")
 
 
 def _load_local_file(path: Path) -> list[dict[str, Any]]:
+    text = _decode_bytes(path.read_bytes())
     if path.suffix.lower() == ".json":
-        parsed = json.loads(path.read_text(encoding="utf-8-sig"))
+        parsed = json.loads(text)
         if isinstance(parsed, dict) and isinstance(parsed.get("cameras"), list):
             return parsed["cameras"]
         if isinstance(parsed, list):
             return parsed
         return []
-    with path.open("r", encoding="utf-8-sig", newline="") as f:
-        return list(csv.DictReader(f))
+    return list(csv.DictReader(io.StringIO(text)))
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Fetch and normalize Taiwan speed cameras")
     parser.add_argument("--output", type=Path, required=True, help="Output tw_cameras.json path")
     parser.add_argument("--extra-csv", type=Path, action="append", default=[], help="Optional extra CSV/JSON files")
-    parser.add_argument("--offline-seed", action="store_true", help="Skip live network fetch and use seed data")
+    parser.add_argument("--offline", action="store_true", help="Skip the live fetch and use only the --extra-csv files")
+    parser.add_argument(
+        "--min-cameras",
+        type=int,
+        default=None,
+        help="Minimum camera safety floor before overwriting output (default: 500 for live fetch, 1 for --offline)",
+    )
     args = parser.parse_args()
 
     all_cameras: list[dict[str, Any]] = []
     sources_used: list[str] = []
+    live_succeeded = 0
 
-    if not args.offline_seed:
+    if not args.offline:
         for ds in DEFAULT_DATA_GOV_DATASETS:
             try:
                 urls = _resolve_data_gov_urls(ds["dataset_id"])
-                for url in urls:
+            except Exception as exc:
+                print(f"[{ds['name']}] metadata fetch failed ({exc})")
+                continue
+            for url in urls:
+                try:
                     rows = _fetch_remote_rows(url)
                     cams, stats = normalize_rows(rows, default_type=ds["type"])
                     if cams:
                         all_cameras.extend(cams)
                         sources_used.append(ds["name"])
+                        live_succeeded += 1
                         print(f"[{ds['name']}] fetched {stats['valid']} valid cameras (skipped {stats['skipped']})")
                         break
-            except Exception as exc:
-                print(f"[{ds['name']}] fetch skipped ({exc})")
-
-    if SEED_PATH.exists():
-        seed_rows = _load_local_file(SEED_PATH)
-        seed_cams, _ = normalize_rows(seed_rows, default_type="fixed_speed")
-        all_cameras.extend(seed_cams)
-        sources_used.append("tw_curated_seed")
+                except Exception as exc:
+                    print(f"[{ds['name']}] resource {url} failed ({exc})")
 
     for extra in args.extra_csv:
         extra_rows = _load_local_file(extra)
@@ -423,11 +590,42 @@ def main() -> int:
         print(f"[{extra.name}] loaded {stats['valid']} valid cameras (skipped {stats['skipped']})")
 
     deduped = deduplicate_cameras(all_cameras, threshold_meters=35.0)
-    payload = build_payload(deduped, source="+".join(sources_used) or "empty")
+    if ZONES_PATH.exists():
+        deduped = apply_interval_zones(deduped, json.loads(ZONES_PATH.read_text(encoding="utf-8"))["zones"])
+    deduped.sort(key=lambda c: c["id"])
+    min_floor = args.min_cameras if args.min_cameras is not None else (1 if args.offline else 500)
+    if not args.offline and (live_succeeded == 0 or len(deduped) < min_floor):
+        print(
+            f"ERROR: Live fetch safety floor not met (live_sources={live_succeeded}, cameras={len(deduped)} < {min_floor}). "
+            "Refusing to overwrite output with degraded dataset."
+        )
+        return 1
+
+    # Preserve existing version date when normalized cameras are identical (avoids weekly no-op git churn)
+    version: str | None = None
+    if args.output.exists():
+        try:
+            existing = json.loads(args.output.read_text(encoding="utf-8"))
+            if isinstance(existing, dict) and existing.get("cameras") == deduped:
+                version = existing.get("version")
+        except Exception:
+            pass
+
+    payload = build_payload(deduped, source="+".join(sources_used) or "empty", version=version)
     validate_payload(payload)
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp_path = args.output.parent / f".{args.output.name}.{uuid.uuid4().hex}.tmp"
+    try:
+        tmp_path.write_text(
+            json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        os.replace(tmp_path, args.output)
+    finally:
+        if tmp_path.exists():
+            tmp_path.unlink(missing_ok=True)
     print(f"Wrote {len(deduped)} validated Taiwan cameras to {args.output}")
     return 0
 
