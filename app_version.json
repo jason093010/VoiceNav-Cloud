@@ -1,5 +1,8 @@
 {
-  "latestVersion": "2.0.0",
-  "notes": "v2.0 旗艦版：3D建築圖資、3款3D車標、高德車道與3D路口透視圖、待轉標示、區間測速均速條、Valhalla白牌路網、安全帽藍牙自動啟動與語音聲控",
-  "actionsURL": "https://github.com/jason093010/VoiceNav/actions"
+  "latestVersion": "2.0.26",
+  "buildNumber": 26,
+  "notes": "v2.0.26：6 層台灣白牌禁行硬封鎖、SideStore 免電腦一鍵更新、全專案淺色模式與橫向優化、移除雙擊誤觸靜音",
+  "actionsURL": "https://github.com/jason093010/VoiceNav/actions",
+  "ipaURL": "https://github.com/jason093010/VoiceNav-Cloud/releases/download/latest/VoiceNav.ipa",
+  "sourceURL": "https://jason093010.github.io/VoiceNav-Cloud/voicenav_source.json"
 }
