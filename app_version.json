@@ -1,7 +1,7 @@
 {
-  "latestVersion": "2.0.36",
-  "buildNumber": 36,
-  "notes": "v2.0.36：導航王級超斜 3D 遠距視野（74°–77° 傾角＋前視延伸讓前方路況提前看 3 倍遠）＋上半部全面極簡淨空（僅留 64pt 精簡轉向頂欄、車道與模擬列改移底欄、測速改右上角精巧浮標、移除上方長駐紅色超速橫幅改由左下時速圓表變紅警示）",
+  "latestVersion": "2.0.37",
+  "buildNumber": 37,
+  "notes": "v2.0.37：真正全螢幕無邊界導航（隱藏系統狀態列與底部橫條、上下資訊欄左右滿版切齊螢幕頂底、目前時間整合進頂欄）＋修正 3D 車標視野定位（維持 74°–77° 超斜遠距同時完整露出機車）＋移除多餘目前路名／停等膠囊與右側進度條",
   "actionsURL": "https://github.com/jason093010/VoiceNav/actions",
   "ipaURL": "https://github.com/jason093010/VoiceNav-Cloud/releases/download/latest/VoiceNav.ipa",
   "sourceURL": "https://jason093010.github.io/VoiceNav-Cloud/voicenav_source.json"
