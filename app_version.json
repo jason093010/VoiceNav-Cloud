@@ -1,7 +1,7 @@
 {
-  "latestVersion": "2.0.35",
-  "buildNumber": 35,
-  "notes": "v2.0.35：全面汰換通用假模板，升級每個路口／橋樑皆為 Apple MapKit 真實 3D 建築與橋樑實景圖＋實際投影路線＋台灣真實綠底分向路牌與省道藍盾＋一鍵 Apple 360° 街口與目的地實景＋導航王×高德高可讀駕駛艙（低角度 3D 街道、立體轉向大箭頭、360° 羅盤車標、雙圓限速儀表、即時路名膠囊與底欄零截斷）",
+  "latestVersion": "2.0.36",
+  "buildNumber": 36,
+  "notes": "v2.0.36：導航王級超斜 3D 遠距視野（74°–77° 傾角＋前視延伸讓前方路況提前看 3 倍遠）＋上半部全面極簡淨空（僅留 64pt 精簡轉向頂欄、車道與模擬列改移底欄、測速改右上角精巧浮標、移除上方長駐紅色超速橫幅改由左下時速圓表變紅警示）",
   "actionsURL": "https://github.com/jason093010/VoiceNav/actions",
   "ipaURL": "https://github.com/jason093010/VoiceNav-Cloud/releases/download/latest/VoiceNav.ipa",
   "sourceURL": "https://jason093010.github.io/VoiceNav-Cloud/voicenav_source.json"
