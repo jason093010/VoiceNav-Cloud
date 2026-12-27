@@ -18,19 +18,19 @@
       "iconURL": "https://jason093010.github.io/VoiceNav-Cloud/app_icon.png",
       "tintColor": "#10B981",
       "category": "navigation",
-      "version": "2.0.26",
-      "versionDate": "2026-12-27T07:27:11Z",
-      "versionDescription": "v2.0.26：6 層台灣白牌禁行硬封鎖、SideStore 免電腦一鍵更新、全專案淺色模式與橫向優化、移除雙擊誤觸靜音",
+      "version": "2.0.27",
+      "versionDate": "2026-12-27T07:47:19Z",
+      "versionDescription": "v2.0.27：單一常駐 3D 地圖零重建過場、120Hz CADisplayLink 絲滑旋轉／追焦、完整雙指旋轉手勢防搶奪、6 層台灣白牌禁行硬封鎖",
       "downloadURL": "https://github.com/jason093010/VoiceNav-Cloud/releases/download/latest/VoiceNav.ipa",
-      "size": 9620061,
+      "size": 9629211,
       "minOSVersion": "16.0",
       "versions": [
         {
-          "version": "2.0.26",
-          "date": "2026-12-27T07:27:11Z",
-          "localizedDescription": "v2.0.26：6 層台灣白牌禁行硬封鎖、SideStore 免電腦一鍵更新、全專案淺色模式與橫向優化、移除雙擊誤觸靜音",
+          "version": "2.0.27",
+          "date": "2026-12-27T07:47:19Z",
+          "localizedDescription": "v2.0.27：單一常駐 3D 地圖零重建過場、120Hz CADisplayLink 絲滑旋轉／追焦、完整雙指旋轉手勢防搶奪、6 層台灣白牌禁行硬封鎖",
           "downloadURL": "https://github.com/jason093010/VoiceNav-Cloud/releases/download/latest/VoiceNav.ipa",
-          "size": 9620061,
+          "size": 9629211,
           "minOSVersion": "16.0"
         }
       ],

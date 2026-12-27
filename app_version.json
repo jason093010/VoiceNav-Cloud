@@ -1,7 +1,7 @@
 {
-  "latestVersion": "2.0.26",
-  "buildNumber": 26,
-  "notes": "v2.0.26：6 層台灣白牌禁行硬封鎖、SideStore 免電腦一鍵更新、全專案淺色模式與橫向優化、移除雙擊誤觸靜音",
+  "latestVersion": "2.0.27",
+  "buildNumber": 27,
+  "notes": "v2.0.27：單一常駐 3D 地圖零重建過場、120Hz CADisplayLink 絲滑旋轉／追焦、完整雙指旋轉手勢防搶奪、6 層台灣白牌禁行硬封鎖",
   "actionsURL": "https://github.com/jason093010/VoiceNav/actions",
   "ipaURL": "https://github.com/jason093010/VoiceNav-Cloud/releases/download/latest/VoiceNav.ipa",
   "sourceURL": "https://jason093010.github.io/VoiceNav-Cloud/voicenav_source.json"
