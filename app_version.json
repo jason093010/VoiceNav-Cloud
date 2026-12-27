@@ -1,7 +1,7 @@
 {
-  "latestVersion": "2.0.30",
-  "buildNumber": 30,
-  "notes": "v2.0.30：根除實機閃退（改原生 Metal GPU 描邊路線、背景零地圖變更、安全相機防 NaN、藍牙聲控防崩潰、重複測速去重）＋搜尋加油站／超商嚴格由近到遠排序與完整店名／門牌顯示",
+  "latestVersion": "2.0.35",
+  "buildNumber": 35,
+  "notes": "v2.0.35：全面汰換通用假模板，升級每個路口／橋樑皆為 Apple MapKit 真實 3D 建築與橋樑實景圖＋實際投影路線＋台灣真實綠底分向路牌與省道藍盾＋一鍵 Apple 360° 街口與目的地實景＋導航王×高德高可讀駕駛艙（低角度 3D 街道、立體轉向大箭頭、360° 羅盤車標、雙圓限速儀表、即時路名膠囊與底欄零截斷）",
   "actionsURL": "https://github.com/jason093010/VoiceNav/actions",
   "ipaURL": "https://github.com/jason093010/VoiceNav-Cloud/releases/download/latest/VoiceNav.ipa",
   "sourceURL": "https://jason093010.github.io/VoiceNav-Cloud/voicenav_source.json"
