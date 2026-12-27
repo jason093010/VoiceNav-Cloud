@@ -1,7 +1,7 @@
 {
-  "latestVersion": "2.0.27",
-  "buildNumber": 27,
-  "notes": "v2.0.27：單一常駐 3D 地圖零重建過場、120Hz CADisplayLink 絲滑旋轉／追焦、完整雙指旋轉手勢防搶奪、6 層台灣白牌禁行硬封鎖",
+  "latestVersion": "2.0.29",
+  "buildNumber": 29,
+  "notes": "v2.0.29：全專案深度健檢與旗艦升級——背景 GPU 安全防崩潰、描邊箭頭路線、長按插針與預覽多途經點、台灣紅框速限牌、安全觸覺震動、室內模擬導航、自動日夜主題、Sideloadly 智慧更新與 Windows 一鍵下載 IPA",
   "actionsURL": "https://github.com/jason093010/VoiceNav/actions",
   "ipaURL": "https://github.com/jason093010/VoiceNav-Cloud/releases/download/latest/VoiceNav.ipa",
   "sourceURL": "https://jason093010.github.io/VoiceNav-Cloud/voicenav_source.json"
