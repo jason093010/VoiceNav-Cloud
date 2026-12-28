@@ -18,19 +18,19 @@
       "iconURL": "https://jason093010.github.io/VoiceNav-Cloud/app_icon.png",
       "tintColor": "#10B981",
       "category": "navigation",
-      "version": "2.0.40",
-      "versionDate": "2026-12-28T05:09:33Z",
-      "versionDescription": "v2.0.40：機車專用道優先：路線旁有機車專用道就會走進去（暖江橋往基隆高中、台北大橋、忠孝橋、華江橋等全台 490 條），岔路會提醒「靠右進入機車專用道」；避開全台禁行機車的路（臺灣大道快車道、中興橋主橋面、翠華路等）；機車道的預估時間不再高估",
+      "version": "2.0.41",
+      "versionDate": "2026-12-28T07:53:13Z",
+      "versionDescription": "v2.0.41：可以匯入句數很多的語音包了（原本超過 500 個音檔會被擋下，現在上限 5000 個、150 MB）；語音包太大時會直接說明原因，不再顯示成「manifest.json 格式錯誤」",
       "downloadURL": "https://github.com/jason093010/VoiceNav-Cloud/releases/download/latest/VoiceNav.ipa",
-      "size": 10200891,
+      "size": 10200740,
       "minOSVersion": "16.0",
       "versions": [
         {
-          "version": "2.0.40",
-          "date": "2026-12-28T05:09:33Z",
-          "localizedDescription": "v2.0.40：機車專用道優先：路線旁有機車專用道就會走進去（暖江橋往基隆高中、台北大橋、忠孝橋、華江橋等全台 490 條），岔路會提醒「靠右進入機車專用道」；避開全台禁行機車的路（臺灣大道快車道、中興橋主橋面、翠華路等）；機車道的預估時間不再高估",
+          "version": "2.0.41",
+          "date": "2026-12-28T07:53:13Z",
+          "localizedDescription": "v2.0.41：可以匯入句數很多的語音包了（原本超過 500 個音檔會被擋下，現在上限 5000 個、150 MB）；語音包太大時會直接說明原因，不再顯示成「manifest.json 格式錯誤」",
           "downloadURL": "https://github.com/jason093010/VoiceNav-Cloud/releases/download/latest/VoiceNav.ipa",
-          "size": 10200891,
+          "size": 10200740,
           "minOSVersion": "16.0"
         }
       ],
