@@ -1,7 +1,7 @@
 {
-  "latestVersion": "2.0.47",
-  "buildNumber": 47,
-  "notes": "v2.0.47：新增即時大音量增壓引擎（預設強效 2x / 可切極致 3x，內建 100Hz 高通＋2.5kHz 抗風切人聲清晰 EQ＋4:1 動態壓縮＋防破音磚牆限幅，對所有已安裝語音包立刻增壓 +8～12dB，並修正低速自動降音量漏洞）；全面升級 100% Google Places 搜尋引擎模式（啟用後即時聯想、詳情座標與搜尋完全改走 Google Maps API，不再混用 Apple 舊地址），同時修正「基隆第一信用合作社 碇內分社」地址為基隆市暖暖區源遠路226巷33號1、2樓並強化台灣分社多詞排序與一鍵改用 Google 地圖查詢。",
+  "latestVersion": "2.0.49",
+  "buildNumber": 49,
+  "notes": "v2.0.49：全新錄音室級高音質無損音訊管線：移除刺耳 EQ 與 tanh 破音削波，改採 5ms 前瞻純線性限幅（-1.0 dBFS 藍牙安全上限）＋24-bit 無損 PCM 輸出，同時加大音量又保留原本女聲絲滑音質（「原音 1x」為零加工直通）；語音包匯入上限放寬至 600 MB／單檔 50 MB，原生支援電腦端 Apple Lossless 真無損（ALAC）語音包，手機內建 Fish Audio 補齊亦升級為無損 WAV。",
   "actionsURL": "https://github.com/jason093010/VoiceNav/actions",
   "ipaURL": "https://github.com/jason093010/VoiceNav-Cloud/releases/download/latest/VoiceNav.ipa",
   "sourceURL": "https://jason093010.github.io/VoiceNav-Cloud/voicenav_source.json"
