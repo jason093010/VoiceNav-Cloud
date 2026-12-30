@@ -1,7 +1,7 @@
 {
-  "latestVersion": "2.0.43",
-  "buildNumber": 43,
-  "notes": "v2.0.43：3D／2D 導航下方皆保留 Apple Map 真實立體／平面地圖（即時對應當下位置），上方緊貼掛載 60fps 即時 3D 透視車道窗；修復實機引導帶顯示紫紅異常與遠距靜止問題，實際騎乘與模擬導航皆流暢前進。",
+  "latestVersion": "2.0.45",
+  "buildNumber": 45,
+  "notes": "v2.0.45：3D 車道窗改採 OpenStreetMap 真實路口／匝道 1:1 向量幾何（自動批次預載＋本機快取，涵蓋真實路型曲率、T字／多岔路口、高架橋分層、機車專用道、斑馬線、紅綠燈與建物輪廓，離線以 Valhalla 真實分支降級）；顯示時機收斂為市區路口 200m、橋樑與機車道分流 300m，不再 1 公里提前顯示。",
   "actionsURL": "https://github.com/jason093010/VoiceNav/actions",
   "ipaURL": "https://github.com/jason093010/VoiceNav-Cloud/releases/download/latest/VoiceNav.ipa",
   "sourceURL": "https://jason093010.github.io/VoiceNav-Cloud/voicenav_source.json"
