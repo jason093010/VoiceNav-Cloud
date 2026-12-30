@@ -1,7 +1,7 @@
 {
-  "latestVersion": "2.0.42",
-  "buildNumber": 42,
-  "notes": "v2.0.42：旗艦級白牌機車 3D 車道引導引擎上線：2D 視角採「上方即時 3D PBR 車道窗＋下方 2D 地圖」，3D 視角為「全視野長距 3D 車道含實體白牌速克達車身（過彎壓車傾角、煞車燈、頭燈光束、方向燈、彈簧跟隨彎心鏡頭）」；支援台灣標準雙層白框高架門架與省道藍盾、Metal 流光導引帶、內側禁行機車紅區與紅叉、機慢車待轉區與兩段左轉藍牌、頂部雙層「當前＋接著」車道預告，並移除街口實景。",
+  "latestVersion": "2.0.43",
+  "buildNumber": 43,
+  "notes": "v2.0.43：3D／2D 導航下方皆保留 Apple Map 真實立體／平面地圖（即時對應當下位置），上方緊貼掛載 60fps 即時 3D 透視車道窗；修復實機引導帶顯示紫紅異常與遠距靜止問題，實際騎乘與模擬導航皆流暢前進。",
   "actionsURL": "https://github.com/jason093010/VoiceNav/actions",
   "ipaURL": "https://github.com/jason093010/VoiceNav-Cloud/releases/download/latest/VoiceNav.ipa",
   "sourceURL": "https://jason093010.github.io/VoiceNav-Cloud/voicenav_source.json"
