@@ -18,19 +18,19 @@
       "iconURL": "https://jason093010.github.io/VoiceNav-Cloud/app_icon.png",
       "tintColor": "#10B981",
       "category": "navigation",
-      "version": "2.0.41",
-      "versionDate": "2026-12-28T07:53:13Z",
-      "versionDescription": "v2.0.41：可以匯入句數很多的語音包了（原本超過 500 個音檔會被擋下，現在上限 5000 個、150 MB）；語音包太大時會直接說明原因，不再顯示成「manifest.json 格式錯誤」",
+      "version": "2.0.42",
+      "versionDate": "2026-12-30T04:51:02Z",
+      "versionDescription": "v2.0.42：旗艦級白牌機車 3D 車道引導引擎上線：2D 視角採「上方即時 3D PBR 車道窗＋下方 2D 地圖」，3D 視角為「全視野長距 3D 車道含實體白牌速克達車身（過彎壓車傾角、煞車燈、頭燈光束、方向燈、彈簧跟隨彎心鏡頭）」；支援台灣標準雙層白框高架門架與省道藍盾、Metal 流光導引帶、內側禁行機車紅區與紅叉、機慢車待轉區與兩段左轉藍牌、頂部雙層「當前＋接著」車道預告，並移除街口實景。",
       "downloadURL": "https://github.com/jason093010/VoiceNav-Cloud/releases/download/latest/VoiceNav.ipa",
-      "size": 10200740,
+      "size": 10251309,
       "minOSVersion": "16.0",
       "versions": [
         {
-          "version": "2.0.41",
-          "date": "2026-12-28T07:53:13Z",
-          "localizedDescription": "v2.0.41：可以匯入句數很多的語音包了（原本超過 500 個音檔會被擋下，現在上限 5000 個、150 MB）；語音包太大時會直接說明原因，不再顯示成「manifest.json 格式錯誤」",
+          "version": "2.0.42",
+          "date": "2026-12-30T04:51:02Z",
+          "localizedDescription": "v2.0.42：旗艦級白牌機車 3D 車道引導引擎上線：2D 視角採「上方即時 3D PBR 車道窗＋下方 2D 地圖」，3D 視角為「全視野長距 3D 車道含實體白牌速克達車身（過彎壓車傾角、煞車燈、頭燈光束、方向燈、彈簧跟隨彎心鏡頭）」；支援台灣標準雙層白框高架門架與省道藍盾、Metal 流光導引帶、內側禁行機車紅區與紅叉、機慢車待轉區與兩段左轉藍牌、頂部雙層「當前＋接著」車道預告，並移除街口實景。",
           "downloadURL": "https://github.com/jason093010/VoiceNav-Cloud/releases/download/latest/VoiceNav.ipa",
-          "size": 10200740,
+          "size": 10251309,
           "minOSVersion": "16.0"
         }
       ],
