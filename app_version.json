@@ -1,7 +1,7 @@
 {
-  "latestVersion": "2.0.46",
-  "buildNumber": 46,
-  "notes": "v2.0.46：支援 iOS ProMotion 原生 120fps（3D 車道窗與地圖鏡頭同步解鎖 120Hz）；新增神盾式測速 400→300→200→100→50m 持續倒數直到通過＋區間測速中段／解除、兩段式左轉三階段（提前靠右／進待轉區／進格停等）、靠左／靠右／中間車道、機車專用道分流、內側禁行機車警告、提前與即時轉彎、連續轉彎、上橋、隧道、GPS 暫弱／恢復、途經點、重算完成、逆向警告與雨天濕滑等 28 種新情境（每情境 12 句不重複，共 336 句豐富對白），並支援於語音庫以目前選用語音包的音色一鍵補齊離線快取。",
+  "latestVersion": "2.0.47",
+  "buildNumber": 47,
+  "notes": "v2.0.47：新增即時大音量增壓引擎（預設強效 2x / 可切極致 3x，內建 100Hz 高通＋2.5kHz 抗風切人聲清晰 EQ＋4:1 動態壓縮＋防破音磚牆限幅，對所有已安裝語音包立刻增壓 +8～12dB，並修正低速自動降音量漏洞）；全面升級 100% Google Places 搜尋引擎模式（啟用後即時聯想、詳情座標與搜尋完全改走 Google Maps API，不再混用 Apple 舊地址），同時修正「基隆第一信用合作社 碇內分社」地址為基隆市暖暖區源遠路226巷33號1、2樓並強化台灣分社多詞排序與一鍵改用 Google 地圖查詢。",
   "actionsURL": "https://github.com/jason093010/VoiceNav/actions",
   "ipaURL": "https://github.com/jason093010/VoiceNav-Cloud/releases/download/latest/VoiceNav.ipa",
   "sourceURL": "https://jason093010.github.io/VoiceNav-Cloud/voicenav_source.json"
