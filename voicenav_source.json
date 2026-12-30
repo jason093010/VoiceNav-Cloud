@@ -18,19 +18,19 @@
       "iconURL": "https://jason093010.github.io/VoiceNav-Cloud/app_icon.png",
       "tintColor": "#10B981",
       "category": "navigation",
-      "version": "2.0.49",
-      "versionDate": "2026-12-30T08:48:57Z",
-      "versionDescription": "v2.0.49：全新錄音室級高音質無損音訊管線：移除刺耳 EQ 與 tanh 破音削波，改採 5ms 前瞻純線性限幅（-1.0 dBFS 藍牙安全上限）＋24-bit 無損 PCM 輸出，同時加大音量又保留原本女聲絲滑音質（「原音 1x」為零加工直通）；語音包匯入上限放寬至 600 MB／單檔 50 MB，原生支援電腦端 Apple Lossless 真無損（ALAC）語音包，手機內建 Fish Audio 補齊亦升級為無損 WAV。",
+      "version": "2.0.50",
+      "versionDate": "2026-12-30T09:53:32Z",
+      "versionDescription": "v2.0.50：雲端／區網語音包下載上限同步放寬至 600 MB 並延長大型無損語音包下載逾時至 10 分鐘，完整支援下載 350 MB 以上的 Apple Lossless 真無損語音包。",
       "downloadURL": "https://github.com/jason093010/VoiceNav-Cloud/releases/download/latest/VoiceNav.ipa",
-      "size": 10575357,
+      "size": 10575394,
       "minOSVersion": "16.0",
       "versions": [
         {
-          "version": "2.0.49",
-          "date": "2026-12-30T08:48:57Z",
-          "localizedDescription": "v2.0.49：全新錄音室級高音質無損音訊管線：移除刺耳 EQ 與 tanh 破音削波，改採 5ms 前瞻純線性限幅（-1.0 dBFS 藍牙安全上限）＋24-bit 無損 PCM 輸出，同時加大音量又保留原本女聲絲滑音質（「原音 1x」為零加工直通）；語音包匯入上限放寬至 600 MB／單檔 50 MB，原生支援電腦端 Apple Lossless 真無損（ALAC）語音包，手機內建 Fish Audio 補齊亦升級為無損 WAV。",
+          "version": "2.0.50",
+          "date": "2026-12-30T09:53:32Z",
+          "localizedDescription": "v2.0.50：雲端／區網語音包下載上限同步放寬至 600 MB 並延長大型無損語音包下載逾時至 10 分鐘，完整支援下載 350 MB 以上的 Apple Lossless 真無損語音包。",
           "downloadURL": "https://github.com/jason093010/VoiceNav-Cloud/releases/download/latest/VoiceNav.ipa",
-          "size": 10575357,
+          "size": 10575394,
           "minOSVersion": "16.0"
         }
       ],
