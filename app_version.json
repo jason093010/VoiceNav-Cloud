@@ -1,7 +1,7 @@
 {
-  "latestVersion": "2.0.45",
-  "buildNumber": 45,
-  "notes": "v2.0.45：3D 車道窗改採 OpenStreetMap 真實路口／匝道 1:1 向量幾何（自動批次預載＋本機快取，涵蓋真實路型曲率、T字／多岔路口、高架橋分層、機車專用道、斑馬線、紅綠燈與建物輪廓，離線以 Valhalla 真實分支降級）；顯示時機收斂為市區路口 200m、橋樑與機車道分流 300m，不再 1 公里提前顯示。",
+  "latestVersion": "2.0.46",
+  "buildNumber": 46,
+  "notes": "v2.0.46：支援 iOS ProMotion 原生 120fps（3D 車道窗與地圖鏡頭同步解鎖 120Hz）；新增神盾式測速 400→300→200→100→50m 持續倒數直到通過＋區間測速中段／解除、兩段式左轉三階段（提前靠右／進待轉區／進格停等）、靠左／靠右／中間車道、機車專用道分流、內側禁行機車警告、提前與即時轉彎、連續轉彎、上橋、隧道、GPS 暫弱／恢復、途經點、重算完成、逆向警告與雨天濕滑等 28 種新情境（每情境 12 句不重複，共 336 句豐富對白），並支援於語音庫以目前選用語音包的音色一鍵補齊離線快取。",
   "actionsURL": "https://github.com/jason093010/VoiceNav/actions",
   "ipaURL": "https://github.com/jason093010/VoiceNav-Cloud/releases/download/latest/VoiceNav.ipa",
   "sourceURL": "https://jason093010.github.io/VoiceNav-Cloud/voicenav_source.json"
