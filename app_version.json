@@ -1,7 +1,7 @@
 {
-  "latestVersion": "2.0.50",
-  "buildNumber": 50,
-  "notes": "v2.0.50：雲端／區網語音包下載上限同步放寬至 600 MB 並延長大型無損語音包下載逾時至 10 分鐘，完整支援下載 350 MB 以上的 Apple Lossless 真無損語音包。",
+  "latestVersion": "2.0.51",
+  "buildNumber": 51,
+  "notes": "v2.0.51：路口實景全部重做：地面是國土測繪中心的實際空拍，兩側是該路口真實的 3D 建物，不再用樣板。從進彎前、彎中、出彎一路播到騎上下一條路；路線清單裡每個轉彎也能先點開看。選路線時就先備好前兩個路口，一出發就轉彎也看得到。地圖過彎改成沿著路線平順轉向，進隧道沒 GPS 時機車會繼續前進。測速語音全程同一種平穩語氣，不再越近越急；拿掉巡航測速。下載語音包會顯示百分比、已下載大小與解壓進度，可取消、斷線可續傳。另外：小橋小溝不再一直報「上橋」、騎到一半改目的地若連不上網路會接回原本的導航、途中開始下雨會提醒一次。",
   "actionsURL": "https://github.com/jason093010/VoiceNav/actions",
   "ipaURL": "https://github.com/jason093010/VoiceNav-Cloud/releases/download/latest/VoiceNav.ipa",
   "sourceURL": "https://jason093010.github.io/VoiceNav-Cloud/voicenav_source.json"
